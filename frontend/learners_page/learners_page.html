@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rural Digital Learning Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-graduation-cap"></i>
+          <h1>Rural Digital Learning</h1>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#"><i class="fas fa-book"></i> Lessons</a></li>
+            <li><a href="#"><i class="fas fa-question-circle"></i> Quizzes</a></li>
+            <li><a href="#"><i class="fas fa-user"></i> Profile</a></li>
+          </ul>
+        </nav>
+        <button class="btn btn-primary">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h2>Digital Learning for Rural Students</h2>
+      <p>Access educational content and quizzes even with limited internet connectivity. Learn anytime, anywhere!</p>
+      <button class="btn btn-success">Get Started</button>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="features">
+      <div class="feature-card">
+        <i class="fas fa-wifi"></i>
+        <h3>Offline Access</h3>
+        <p>Download lessons and quizzes when you have internet, access them later without connection.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-book-open"></i>
+        <h3>Interactive Lessons</h3>
+        <p>Engaging content with text, images, and interactive elements to enhance learning.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-check-circle"></i>
+        <h3>Self-Paced Quizzes</h3>
+        <p>Test your knowledge with quizzes that provide immediate feedback and track your progress.</p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Your Recent Lessons</h2>
+      <div class="lessons">
+        <div class="lesson-card">
+          <div class="lesson-img">
+            <i class="fas fa-seedling"></i>
+          </div>
+          <div class="lesson-content">
+            <h3>Science: Plant Growth</h3>
+            <p>Learn about photosynthesis and plant life cycles</p>
+            <div class="progress-bar">
+              <div class="progress" style="width: 75%"></div>
+            </div>
+            <p>75% completed</p>
+          </div>
+        </div>
+        <div class="lesson-card">
+          <div class="lesson-img">
+            <i class="fas fa-history"></i>
+          </div>
+          <div class="lesson-content">
+            <h3>History: Indian Independence</h3>
+            <p>Explore the journey of India's freedom struggle</p>
+            <div class="progress-bar">
+              <div class="progress" style="width: 40%"></div>
+            </div>
+            <p>40% completed</p>
+          </div>
+        </div>
+        <div class="lesson-card">
+          <div class="lesson-img">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <div class="lesson-content">
+            <h3>Math: Basic Algebra</h3>
+            <p>Introduction to variables and equations</p>
+            <div class="progress-bar">
+              <div class="progress" style="width: 20%"></div>
+            </div>
+            <p>20% completed</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quiz-section">
+      <div class="quiz-header">
+        <h2>Weekly Quiz: Science</h2>
+        <button class="btn btn-primary">Start Quiz</button>
+      </div>
+      <p>Test your knowledge on this week's science lesson. You can take this quiz offline and your answers will be synced when you're online.</p>
+      <div class="quiz-questions">
+        <div class="quiz-question">
+          <h3>Sample Question 1:</h3>
+          <p>What is the process by which plants make their food?</p>
+          <div class="options">
+            <label><input type="radio" name="q1" value="a"> Photosynthesis</label>
+            <label><input type="radio" name="q1" value="b"> Respiration</label>
+            <label><input type="radio" name="q1" value="c"> Digestion</label>
+          </div>
+        </div>
+        <div class="quiz-question">
+          <h3>Sample Question 2:</h3>
+          <p>Which part of the plant absorbs water from the soil?</p>
+          <div class="options">
+            <label><input type="radio" name="q2" value="a"> Leaves</label>
+            <label><input type="radio" name="q2" value="b"> Roots</label>
+            <label><input type="radio" name="q2" value="c"> Stem</label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>About Us</h3>
+          <p>We're dedicated to bringing quality digital education to rural students in Nabha and beyond.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <p><i class="fas fa-envelope"></i> contact@rurallearning.org</p>
+          <p><i class="fas fa-phone"></i> +91 9876543210</p>
+        </div>
+        <div class="footer-section">
+          <h3>Follow Us</h3>
+          <p>
+            <i class="fab fa-facebook"></i> Facebook
+            <i class="fab fa-twitter"></i> Twitter
+            <i class="fab fa-instagram"></i> Instagram
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Rural Digital Learning Platform. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple service worker registration for PWA functionality
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js').then(function(registration) {
+          console.log('ServiceWorker registration successful with scope: ', registration.scope);
+        }, function(err) {
+          console.log('ServiceWorker registration failed: ', err);
+        });
+      });
+    }
+
+    // Simulate offline functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      function updateOnlineStatus() {
+        if (navigator.onLine) {
+          document.body.style.border = '5px solid var(--success)';
+        } else {
+          document.body.style.border = '5px solid var(--warning)';
+          alert('You are currently offline. You can still access downloaded lessons and quizzes.');
+        }
+      }
+
+      window.addEventListener('online', updateOnlineStatus);
+      window.addEventListener('offline', updateOnlineStatus);
+
+      updateOnlineStatus();
+
+      const downloadButtons = document.querySelectorAll('.lesson-card');
+      downloadButtons.forEach(card => {
+        card.addEventListener('click', function() {
+          alert('Lesson will be downloaded for offline access when you are online.');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

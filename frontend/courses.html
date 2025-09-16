@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rural Digital Learning Platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #7c3aed;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --white: #ffffff;
+            --border-radius: 8px;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--white);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .logo {
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            font-size: 1.4rem;
+        }
+        
+        .logo i {
+            font-size: 1.6rem;
+        }
+        
+        nav ul {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        /* Button Styles */
+        .btn {
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 500;
+            border: 1px solid transparent;
+            padding: 0.6rem 1.2rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            opacity: 1;
+        }
+        
+        .btn-outline {
+            background: var(--white);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        /* Language Selector */
+        .language-selector {
+            position: relative;
+            background: var(--light);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+        }
+        
+        .language-dropdown {
+            position: absolute;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: 0 3px 18px rgba(0, 0, 0, 0.08);
+            padding: 0.5rem 0;
+            display: none;
+            z-index: 100;
+            right: 0;
+            min-width: 140px;
+            top: 100%;
+            margin-top: 0.5rem;
+        }
+        
+        .language-dropdown.show {
+            display: block;
+        }
+        
+        .language-option {
+            padding: 0.6rem 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .language-option:hover {
+            background: var(--light);
+        }
+        
+        .language-option.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to right, #4f46e5, #7c3aed);
+            color: var(--white);
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-content {
+            max-width: 650px;
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero-desc {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1.5rem;
+            color: var(--dark);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        /* Courses Grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
+        
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-img {
+            height: 160px;
+            overflow: hidden;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .card-img i {
+            font-size: 3rem;
+            color: var(--primary);
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card-badge {
+            display: inline-block;
+            margin-bottom: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            background: var(--light);
+            border-radius: 1em;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            align-self: flex-start;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .card-description {
+            margin-bottom: 1.2rem;
+            color: var(--gray);
+            flex-grow: 1;
+        }
+        
+        .card-meta {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card-files {
+            font-size: 0.9rem;
+            margin-top: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        
+        .card-files a {
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition);
+        }
+        
+        .card-files a:hover {
+            color: var(--primary-dark);
+        }
+        
+        .add-course-btn {
+            margin: 1.5rem 0;
+        }
+        
+        /* Modal Styles */
+        .modal-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--gray);
+            transition: var(--transition);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .close-modal:hover {
+            background: var(--light);
+            color: var(--dark);
+        }
+        
+        .modal h2 {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .modal label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .modal input, .modal textarea, .modal select {
+            width: 100%;
+            border: 1px solid var(--light-gray);
+            padding: 0.8rem;
+            border-radius: var(--border-radius);
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .modal input:focus, .modal textarea:focus, .modal select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+        
+        .modal textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        /* Progress Section */
+        .progress-section {
+            background: var(--white);
+            padding: 2.5rem 0;
+            margin: 3rem 0;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .progress-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .progress-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+        
+        .progress-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .progress-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .progress-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.6rem;
+        }
+        
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-column a:hover {
+            color: var(--white);
+            padding-left: 0.3rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-actions {
+                flex-direction: column;
+                align-items: flex-start;
+                width: 100%;
+            }
+            
+            .language-selector {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .hero {
+                padding: 2rem 0;
+            }
+            
+            .hero-title {
+                font-size: 1.7rem;
+            }
+            
+            .modal {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* Offline indicator */
+        .offline-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ef4444;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        /* Download for offline button */
+        .download-btn {
+            margin-top: 1rem;
+            background: var(--secondary);
+        }
+        
+        .download-btn:hover {
+            background: #6d28d9;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo"><i class="fas fa-graduation-cap"></i>&nbsp; RuralLearn</div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav_home">Home</a></li>
+                    <li><a href="#" class="nav_courses">Courses</a></li>
+                    <li><a href="#" class="nav_progress">My Progress</a></li>
+                    <li><a href="#" class="nav_downloads">Downloads</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="language-selector">
+                    <span id="current-language"><i class="fas fa-globe"></i> English</span>
+                    <div class="language-dropdown">
+                        <div class="language-option active" data-lang="en"><i class="fas fa-check"></i> English</div>
+                        <div class="language-option" data-lang="hi">हिंदी</div>
+                        <div class="language-option" data-lang="kn">ಕನ್ನಡ</div>
+                        <div class="language-option" data-lang="te">తెలుగు</div>
+                    </div>
+                </div>
+                <button class="btn btn-outline" id="translateBtn">Translate</button>
+            </div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero_title">Digital Learning for Rural Students</h1>
+                <p class="hero_desc">Access quality education materials offline, learn at your own pace, and track your progress even with limited internet connectivity.</p>
+                <button class="btn btn-primary add-course-btn" id="showAddCourse"><i class="fas fa-plus"></i> Add Course</button>
+                <button class="btn download-btn" id="downloadBtn"><i class="fas fa-download"></i> Download for Offline</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title available_courses">Available Courses</h2>
+        <div class="courses-grid" id="coursesGrid">
+            <!-- Courses will appear here -->
+        </div>
+    </div>
+    
+    <section class="progress-section">
+        <div class="container">
+            <h2 class="section-title">My Learning Progress</h2>
+            <div class="progress-cards">
+                <div class="progress-card">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Courses Started</h3>
+                    <p id="started-courses">0</p>
+                </div>
+                <div class="progress-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Courses Completed</h3>
+                    <p id="completed-courses">0</p>
+                </div>
+                <div class="progress-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Learning Hours</h3>
+                    <p id="learning-hours">0</p>
+                </div>
+                <div class="progress-card">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Achievements</h3>
+                    <p id="achievements">0</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Course Modal -->
+    <div class="modal-bg" id="modalBg">
+        <div class="modal">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Add New Course</h2>
+            <form id="addCourseForm">
+                <div class="form-group">
+                    <label for="courseTitle">Title</label>
+                    <input type="text" id="courseTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="courseDesc">Description</label>
+                    <textarea id="courseDesc" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="courseLevel">Level</label>
+                    <select id="courseLevel" required>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="courseWeeks">Weeks</label>
+                    <input type="number" id="courseWeeks" min="1" max="52" value="4">
+                </div>
+                <div class="form-group">
+                    <label for="coursePDF">PDF/Notes (Upload)</label>
+                    <input type="file" id="coursePDF" accept="application/pdf">
+                </div>
+                <div class="form-group">
+                    <label for="courseVideo">Video Link</label>
+                    <input type="url" id="courseVideo" placeholder="https://...">
+                </div>
+                <button type="submit" class="btn btn-primary">Add Course</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="offline-indicator" id="offlineIndicator">
+        <i class="fas fa-wifi"></i> You are currently offline
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>RuralLearn</h3>
+                    <p>Empowering rural students through accessible digital education solutions.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Courses</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Offline Access</a></li>
+                        <li><a href="#">System Requirements</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 RuralLearn. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Multi-language translations
+        const translations = {
+            en: {
+                'hero_title': "Digital Learning for Rural Students",
+                'hero_desc': "Access quality education materials offline, learn at your own pace, and track your progress even with limited internet connectivity.",
+                'available_courses': "Available Courses",
+                'nav_home': "Home",
+                'nav_courses': "Courses",
+                'nav_progress': "My Progress",
+                'nav_downloads': "Downloads",
+                'add_course': "Add Course",
+                'modal_title': "Add New Course",
+                'course_level_beginner': "Beginner",
+                'course_level_intermediate': "Intermediate",
+                'course_level_advanced': "Advanced",
+                'pdf_notes': "PDF/Notes (Upload)",
+                'video_link': "Video Link",
+                'download_offline': "Download for Offline",
+                'progress_title': "My Learning Progress",
+                'started_courses': "Courses Started",
+                'completed_courses': "Courses Completed",
+                'learning_hours': "Learning Hours",
+                'achievements': "Achievements",
+                // Add extra keys as needed
+            },
+            hi: {
+                'hero_title': "ग्रामीण छात्रों के लिए डिजिटल लर्निंग",
+                'hero_desc': "ऑफलाइन गुणवत्तापूर्ण शिक्षा सामग्री प्राप्त करें, अपनी गति से सीखें, सीमित इंटरनेट के साथ प्रगति देखें।",
+                'available_courses': "उपलब्ध पाठ्यक्रम",
+                'nav_home': "होम",
+                'nav_courses': "पाठ्यक्रम",
+                'nav_progress': "मेरी प्रगति",
+                'nav_downloads': "डाउनलोड",
+                'add_course': "पाठ्यक्रम जोड़ें",
+                'modal_title': "नया पाठ्यक्रम जोड़ें",
+                'course_level_beginner': "शुरुआती",
+                'course_level_intermediate': "मध्यवर्ती",
+                'course_level_advanced': "उन्नत",
+                'pdf_notes': "PDF/नोट्स (अपलोड)",
+                'video_link': "वीडियो लिंक",
+                'download_offline': "ऑफलाइन के लिए डाउनलोड",
+                'progress_title': "मेरी सीखने की प्रगति",
+                'started_courses': "शुरू किए गए पाठ्यक्रम",
+                'completed_courses': "पूर्ण किए गए पाठ्यक्रम",
+                'learning_hours': "सीखने के घंटे",
+                'achievements': "उपलब्धियाँ",
+            },
+            kn: {
+                'hero_title': "ಗ್ರಾಮೀಣ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಡಿಜಿಟಲ್ ಕಲಿಕೆ",
+                'hero_desc': "ಆಫ್‌ಲೈನ್ ಗುಣಮಟ್ಟದ ಶಿಕ್ಷಣ ವಸ್ತುಗಳನ್ನು ಪಡೆಯಿರಿ, ನಿಮ್ಮ ಸ್ವಂತ ಗತಿಯಲ್ಲಿಯೇ ಕಲಿಯಿರಿ, ಸೀಮಿತ ಇಂಟರ್ನೆಟ್ ಹೊಂದಿದ್ದರೂ ಪ್ರಗತಿಯನ್ನು ನೋಡಿ.",
+                'available_courses': "ಲಭ್ಯವಿರುವ ಕೋರ್ಸ್‌ಗಳು",
+                'nav_home': "ಮುಖಪುಟ",
+                'nav_courses': "ಪಠ್ಯಗಳು",
+                'nav_progress': "ನನ್ನ ಪ್ರಗತಿ",
+                'nav_downloads': "ಡೌನ್‌ಲೋಡ್‌ಗಳು",
+                'add_course': "ಕೋರ್ಸ್ ಸೇರಿಸಿ",
+                'modal_title': "ಹೊಸ ಕೋರ್ಸ್ ಸೇರಿಸಿ",
+                'course_level_beginner': "ಪ್ರಾರಂಭಿಕ",
+                'course_level_intermediate': "ಮಧ್ಯಂತರ",
+                'course_level_advanced': "ಮುನ್ನಡೆದು",
+                'pdf_notes': "PDF/ಗಮನಿಕೆಗಳು (ಅಪ್‌ಲೋಡ್)",
+                'video_link': "ವಿಡಿಯೋ ಲಿಂಕ್",
+                'download_offline': "ಆಫ್‌ಲೈನ್‌ಗಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+                'progress_title': "ನನ್ನ ಕಲಿಕೆಯ ಪ್ರಗತಿ",
+                'started_courses': "ಪ್ರಾರಂಭಿಸಿದ ಕೋರ್ಸ್‌ಗಳು",
+                'completed_courses': "ಪೂರ್ಣಗೊಂಡ ಕೋರ್ಸ್‌ಗಳು",
+                'learning_hours': "ಕಲಿಕೆಯ ಗಂಟೆಗಳು",
+                'achievements': "ಸಾಧನೆಗಳು",
+            },
+            te: {
+                'hero_title': "గ్రామీణ విద్యార్థుల కోసం డిజిటల్ లెర్నింగ్",
+                'hero_desc': "ఆఫ్‌లైన్‌లో నాణ్యమైన విద్యా సామగ్రిని పొందండి, మీ స్వంత వేగంలో నేర్చుకోండి, పరిమిత ఇంటర్నెట్‌తో కూడా పురోగతిని చూడండి.",
+                'available_courses': "అందుబాటులో ఉన్న కోర్సులు",
+                'nav_home': "హోమ్",
+                'nav_courses': "కోర్సులు",
+                'nav_progress': "నా ప్రోగ్రెస్",
+                'nav_downloads': "డౌన్‌లోడ్స్",
+                'add_course': "కోర్సు జోడించండి",
+                'modal_title': "కొత్త కోర్సు జోడించండి",
+                'course_level_beginner': "ప్రారంభ",
+                'course_level_intermediate': "ఇంటర్మీడియట్",
+                'course_level_advanced': "అధునాతన",
+                'pdf_notes': "PDF/నోట్లు (అప్లోడ్)",
+                'video_link': "వీడియో లింక్",
+                'download_offline': "ఆఫ్‌లైన్‌కు డౌన్‌లోడ్ చేయండి",
+                'progress_title': "నా లెర్నింగ్ ప్రోగ్రెస్",
+                'started_courses': "ప్రారంభించిన కోర్సులు",
+                'completed_courses': "పూర్తి చేసిన కోర్సులు",
+                'learning_hours': "నేర్చుకునే గంటలు",
+                'achievements': "సాధనలు",
+            }
+        };
+        
+        let currentLang = 'en';
+        let courses = [];
+        let userProgress = {
+            started: 0,
+            completed: 0,
+            hours: 0,
+            achievements: 0
+        };
+
+        // Initialize the application
+        function init() {
+            loadCourses();
+            loadProgress();
+            setLanguage('en');
+            checkOnlineStatus();
+            renderCourses();
+            updateProgressUI();
+            
+            // Event listeners
+            window.addEventListener('online', () => {
+                document.getElementById('offlineIndicator').style.display = 'none';
+            });
+            
+            window.addEventListener('offline', () => {
+                document.getElementById('offlineIndicator').style.display = 'flex';
+            });
+        }
+
+        // Set language function
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.body.setAttribute('data-language', lang);
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            // Hero + Section
+            document.querySelector('.hero_title').textContent = translations[lang]['hero_title'];
+            document.querySelector('.hero_desc').textContent = translations[lang]['hero_desc'];
+            document.querySelector('.section-title.available_courses').textContent = translations[lang]['available_courses'];
+            
+            // Navigation
+            document.querySelector('.nav_home').textContent = translations[lang]['nav_home'];
+            document.querySelector('.nav_courses').textContent = translations[lang]['nav_courses'];
+            document.querySelector('.nav_progress').textContent = translations[lang]['nav_progress'];
+            document.querySelector('.nav_downloads').textContent = translations[lang]['nav_downloads'];
+            
+            // Buttons
+            document.getElementById('showAddCourse').innerHTML = <i class="fas fa-plus"></i> ${translations[lang]['add_course']};
+            document.getElementById('downloadBtn').textContent = translations[lang]['download_offline'];
+            
+            // Modal
+            document.querySelector('.modal h2').textContent = translations[lang]['modal_title'];
+            document.querySelector('label[for="courseLevel"]').textContent = "Level";
+            document.getElementById('courseLevel').options[0].text = translations[lang]['course_level_beginner'];
+            document.getElementById('courseLevel').options[1].text = translations[lang]['course_level_intermediate'];
+            document.getElementById('courseLevel').options[2].text = translations[lang]['course_level_advanced'];
+            document.querySelector('label[for="coursePDF"]').textContent = translations[lang]['pdf_notes'];
+            document.querySelector('label[for="courseVideo"]').textContent = translations[lang]['video_link'];
+            
+            // Progress section
+            document.querySelector('.progress-section .section-title').textContent = translations[lang]['progress_title'];
+            document.querySelectorAll('.progress-card h3')[0].textContent = translations[lang]['started_courses'];
+            document.querySelectorAll('.progress-card h3')[1].textContent = translations[lang]['completed_courses'];
+            document.querySelectorAll('.progress-card h3')[2].textContent = translations[lang]['learning_hours'];
+            document.querySelectorAll('.progress-card h3')[3].textContent = translations[lang]['achievements'];
+        }
+
+        // Handle language dropdown
+        document.querySelector('.language-selector').addEventListener('click', function(e){
+            document.querySelector('.language-dropdown').classList.toggle('show');
+            e.stopPropagation();
+        });
+        
+        document.querySelectorAll('.language-option').forEach(function(opt){
+            opt.addEventListener('click', function(e){
+                document.querySelectorAll('.language-option').forEach(o => o.classList.remove('active'));
+                this.classList.add('active');
+                let lang = this.getAttribute('data-lang');
+                document.getElementById('current-language').innerHTML = <i class="fas fa-globe"></i> ${this.textContent};
+                setLanguage(lang);
+                document.querySelector('.language-dropdown').classList.remove('show');
+            });
+        });
+        
+        document.body.addEventListener('click', function() { 
+            document.querySelector('.language-dropdown').classList.remove('show'); 
+        });
+
+        // Translate button
+        document.getElementById('translateBtn').addEventListener('click', function(){
+            setLanguage(currentLang);
+        });
+
+        // Modal open/close
+        document.getElementById('showAddCourse').onclick = function() { 
+            document.getElementById('modalBg').style.display = 'flex'; 
+        };
+        
+        document.getElementById('closeModal').onclick = function() { 
+            document.getElementById('modalBg').style.display = 'none'; 
+        };
+        
+        document.getElementById('modalBg').onclick = function(e) {
+            if (e.target === this) {
+                document.getElementById('modalBg').style.display = 'none';
+            }
+        };
+
+        // Load courses from localStorage
+        function loadCourses() {
+            const savedCourses = localStorage.getItem('ruralLearnCourses');
+            if (savedCourses) {
+                courses = JSON.parse(savedCourses);
+            } else {
+                // Default demo courses
+                courses = [
+                    { 
+                        id: 1,
+                        title: "Basic Mathematics for Daily Life", 
+                        desc: "Learn essential math skills for farming, budgeting, and business calculations.", 
+                        level: "Beginner", 
+                        weeks: 4,
+                        image: "math",
+                        started: true,
+                        completed: false,
+                        progress: 30
+                    },
+                    { 
+                        id: 2,
+                        title: "Local Language Literacy", 
+                        desc: "Reading and writing skills in your native language with digital tools.", 
+                        level: "Beginner", 
+                        weeks: 6,
+                        image: "language",
+                        started: true,
+                        completed: false,
+                        progress: 60
+                    },
+                    { 
+                        id: 3,
+                        title: "Sustainable Farming Techniques", 
+                        desc: "Modern agricultural practices using technology and traditional knowledge.", 
+                        level: "Intermediate", 
+                        weeks: 8,
+                        image: "farming",
+                        started: false,
+                        completed: false,
+                        progress: 0
+                    }
+                ];
+                saveCourses();
+            }
+        }
+
+        // Save courses to localStorage
+        function saveCourses() {
+            localStorage.setItem('ruralLearnCourses', JSON.stringify(courses));
+        }
+
+        // Load user progress
+        function loadProgress() {
+            const savedProgress = localStorage.getItem('ruralLearnProgress');
+            if (savedProgress) {
+                userProgress = JSON.parse(savedProgress);
+            }
+        }
+
+        // Save user progress
+        function saveProgress() {
+            localStorage.setItem('ruralLearnProgress', JSON.stringify(userProgress));
+        }
+
+        // Update progress UI
+        function updateProgressUI() {
+            document.getElementById('started-courses').textContent = userProgress.started;
+            document.getElementById('completed-courses').textContent = userProgress.completed;
+            document.getElementById('learning-hours').textContent = userProgress.hours;
+            document.getElementById('achievements').textContent = userProgress.achievements;
+        }
+
+        // Render courses
+        function renderCourses() {
+            let grid = document.getElementById('coursesGrid');
+            grid.innerHTML = '';
+            
+            for(let c of courses) {
+                let card = document.createElement('div');
+                card.className = "card";
+                
+                // Determine icon based on course subject
+                let icon = 'book';
+                if (c.image === 'math') icon = 'calculator';
+                if (c.image === 'language') icon = 'language';
+                if (c.image === 'farming') icon = 'seedling';
+                
+                card.innerHTML = `
+                    <div class="card-img">
+                        <i class="fas fa-${icon}"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-badge">${c.level}</div>
+                        <div class="card-title">${c.title}</div>
+                        <div class="card-description">${c.desc}</div>
+                        <div class="card-meta"><i class="fas fa-clock"></i> ${c.weeks} weeks</div>
+                        ${c.progress > 0 ? `
+                            <div class="progress-bar" style="height: 6px; background: #e2e8f0; border-radius: 3px; margin-top: 10px;">
+                                <div style="height: 100%; width: ${c.progress}%; background: #3b82f6; border-radius: 3px;"></div>
+                            </div>
+                            <div class="card-meta">${c.progress}% complete</div>
+                        ` : ''}
+                        ${(c.pdfName ? <div class="card-files"><a href="#"><i class="fas fa-file-pdf"></i> ${c.pdfName}</a></div> : '')}
+                        ${(c.videoLink ? <div class="card-files"><a href="${c.videoLink}" target="_blank"><i class="fas fa-video"></i> Watch Video</a></div> : '')}
+                        <button class="btn btn-outline" style="margin-top: 1rem;" data-id="${c.id}">
+                            ${c.started ? 'Continue Learning' : 'Start Learning'}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            }
+            
+            // Add event listeners to course buttons
+            document.querySelectorAll('.card .btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const courseId = parseInt(this.getAttribute('data-id'));
+                    startCourse(courseId);
+                });
+            });
+        }
+
+        // Start a course
+        function startCourse(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (course) {
+                if (!course.started) {
+                    course.started = true;
+                    course.progress = 5; // Initial progress
+                    userProgress.started++;
+                    saveCourses();
+                    saveProgress();
+                    updateProgressUI();
+                    renderCourses();
+                }
+                alert(Starting course: ${course.title});
+                // In a real app, this would navigate to the course page
+            }
+        }
+
+        // Check online status
+        function checkOnlineStatus() {
+            if (!navigator.onLine) {
+                document.getElementById('offlineIndicator').style.display = 'flex';
+            }
+        }
+
+        // Download for offline
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            if ('serviceWorker' in navigator && 'SyncManager' in window) {
+                // Background sync for offline functionality
+                navigator.serviceWorker.ready.then(registration => {
+                    return registration.sync.register('download-courses');
+                }).then(() => {
+                    alert('Courses will be available offline when sync is complete.');
+                }).catch(err => {
+                    console.error('Could not register sync:', err);
+                    alert('Offline feature is not fully supported by your browser.');
+                });
+            } else {
+                alert('Offline feature is not supported by your browser.');
+            }
+        });
+
+        // Add course handler
+        document.getElementById('addCourseForm').onsubmit = function(e) {
+            e.preventDefault();
+            let title = document.getElementById('courseTitle').value;
+            let desc = document.getElementById('courseDesc').value;
+            let level = document.getElementById('courseLevel').value;
+            let weeks = document.getElementById('courseWeeks').value;
+            let pdfFile = document.getElementById('coursePDF').files[0];
+            let pdfName = pdfFile ? pdfFile.name : "";
+            let videoLink = document.getElementById('courseVideo').value;
+            
+            const newCourse = {
+                id: courses.length > 0 ? Math.max(...courses.map(c => c.id)) + 1 : 1,
+                title,
+                desc,
+                level,
+                weeks: parseInt(weeks),
+                pdfName,
+                videoLink,
+                started: false,
+                completed: false,
+                progress: 0
+            };
+            
+            courses.push(newCourse);
+            saveCourses();
+            renderCourses();
+            document.getElementById('modalBg').style.display = 'none';
+            e.target.reset();
+        };
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

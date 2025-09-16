@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rural Digital Education Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Roboto+Slab:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base font and background */
+body {
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    background-color: #fef9f0; /* soft cream for rural feel */
+    color: #3a3a3a;
+}
+
+/* Header styling */
+header {
+    background-color: #4a7c59; /* earthy green */
+    color: #ffffff;
+    padding: 15px 30px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo i {
+    color: #ffd966; /* warm yellow */
+    font-size: 28px;
+    margin-right: 10px;
+}
+
+.logo h1 {
+    font-family: 'Roboto Slab', serif;
+    font-weight: 700;
+    font-size: 28px;
+    margin: 0;
+}
+
+/* Navigation menu */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #ffd966;
+}
+
+/* Hero section */
+.hero {
+    background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+    height: 420px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+    padding: 0 20px;
+    position: relative;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(74, 124, 89, 0.75); /* dark overlay matching header color */
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+}
+
+.hero-content h2 {
+    font-size: 2.8rem;
+    font-family: 'Roboto Slab', serif;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+}
+
+.btn-primary {
+    background-color: #ffd966;
+    border: none;
+    padding: 12px 28px;
+    font-weight: 700;
+    color: #4a7c59;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #f0c14b;
+}
+
+/* Container for courses */
+.container {
+    padding: 40px 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: 'Roboto Slab', serif;
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #4a7c59;
+    text-align: center;
+}
+
+/* Filter controls */
+.filter-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filter-controls select {
+    padding: 8px 12px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+/* Courses grid */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+    gap: 25px;
+}
+
+/* Course card styling */
+.card {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card-image {
+    background: #d9ead3;
+    color: #4a7c59;
+    font-size: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 110px;
+    position: relative;
+}
+
+.card-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background-color: #ffd966;
+    color: #4a7c59;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.card-content {
+    flex-grow: 1;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-title {
+    font-family: 'Roboto Slab', serif;
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    color: #4a7c59;
+}
+
+.card-description {
+    flex-grow: 1;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    color: #5d5d5d;
+}
+
+.card-meta {
+    display: flex;
+    gap: 18px;
+    font-size: 0.85rem;
+    color: #7a7a7a;
+    margin-bottom: 15px;
+}
+
+.card-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.card-meta-item i {
+    color: #4a7c59;
+    font-size: 16px;
+}
+
+.card-actions {
+    text-align: center;
+}
+
+.card-actions .btn {
+    width: 100%;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* Footer styling */
+footer {
+    background-color: #4a7c59;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 40px;
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .filter-controls {
+        flex-direction: column;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Rural Digital Education</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Courses</a></li>
+                    <li><a href="#">Resources</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h2>Empowering Rural Communities Through Digital Education</h2>
+            <p>Access quality educational resources and courses tailored for rural learners</p>
+            <button class="btn btn-primary" id="explore-courses">Explore Courses</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Available Courses</h2>
+
+        <div class="courses-header">
+            <div class="filter-controls">
+                <select class="form-control" style="width: auto;">
+                    <option>Filter by Level</option>
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+                <select class="form-control" style="width: auto;">
+                    <option>Filter by Language</option>
+                    <option>English</option>
+                    <option>Spanish</option>
+                    <option>Hindi</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" id="add-course-btn">Add New Course</button>
+        </div>
+
+        <div class="courses-grid" id="courses-grid">
+
+            <div class="card">
+                <div class="card-image"><i class="fas fa-flask"></i><div class="card-badge">Beginner</div></div>
+                <div class="card-content">
+                    <h3 class="card-title">Science</h3>
+                    <p class="card-description">Explore the fundamentals of science, covering physics, chemistry, and biology basics.</p>
+                    <div class="card-meta"><div class="card-meta-item"><i class="far fa-clock"></i><span>8 weeks</span></div><div class="card-meta-item"><i class="fas fa-users"></i><span>200 students</span></div></div>
+                    <div class="card-actions"><button class="btn btn-primary">Enroll Now</button></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image"><i class="fas fa-square-root-alt"></i><div class="card-badge">Intermediate</div></div>
+                <div class="card-content">
+                    <h3 class="card-title">Mathematics</h3>
+                    <p class="card-description">Strengthen problem-solving skills in algebra, geometry, and basic arithmetic.</p>
+                    <div class="card-meta"><div class="card-meta-item"><i class="far fa-clock"></i><span>10 weeks</span></div><div class="card-meta-item"><i class="fas fa-users"></i><span>180 students</span></div></div>
+                    <div class="card-actions"><button class="btn btn-primary">Enroll Now</button></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image"><i class="fas fa-users"></i><div class="card-badge">Beginner</div></div>
+                <div class="card-content">
+                    <h3 class="card-title">Social Science</h3>
+                    <p class="card-description">Learn about society, culture, politics, and economics in an engaging way.</p>
+                    <div class="card-meta"><div class="card-meta-item"><i class="far fa-clock"></i><span>6 weeks</span></div><div class="card-meta-item"><i class="fas fa-users"></i><span>150 students</span></div></div>
+                    <div class="card-actions"><button class="btn btn-primary">Enroll Now</button></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image"><i class="fas fa-globe"></i><div class="card-badge">Beginner</div></div>
+                <div class="card-content">
+                    <h3 class="card-title">Geography</h3>
+                    <p class="card-description">Understand the earth, its landforms, climate, and human interactions.</p>
+                    <div class="card-meta"><div class="card-meta-item"><i class="far fa-clock"></i><span>5 weeks</span></div><div class="card-meta-item"><i class="fas fa-users"></i><span>120 students</span></div></div>
+                    <div class="card-actions"><button class="btn btn-primary">Enroll Now</button></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image"><i class="fas fa-atom"></i><div class="card-badge">Intermediate</div></div>
+                <div class="card-content">
+                    <h3 class="card-title">Physics</h3>
+                    <p class="card-description">Dive into motion, energy, and the laws governing the physical world.</p>
+                    <div class="card-meta"><div class="card-meta-item"><i class="far fa-clock"></i><span>8 weeks</span></div><div class="card-meta-item"><i class="fas fa-users"></i><span>100 students</span></div></div>
+                    <div class="card-actions"><button class="btn btn-primary">Enroll Now</button></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image"><i class="fas fa-vial"></i><div class="card-badge">Intermediate</div></div>
+                <div class="card-content">
+                    <h3 class="card-title">Chemistry</h3>
+                    <p class="card-description">Learn about elements, compounds, and chemical reactions in everyday life.</p>
+                    <div class="card-meta"><div class="card-meta-item"><i class="far fa-clock"></i><span>7 weeks</span></div><div class="card-meta-item"><i class="fas fa-users"></i><span>90 students</span></div></div>
+                    <div class="card-actions"><button class="btn btn-primary">Enroll Now</button></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image"><i class="fas fa-dna"></i><div class="card-badge">Intermediate</div></div>
+                <div class="card-content">
+                    <h3 class="card-title">Biology</h3>
+                    <p class="card-description">Study living organisms, their structures, and ecosystems around us.</p>
+                    <div class="card-meta"><div class="card-meta-item"><i class="far fa-clock"></i><span>9 weeks</span></div><div class="card-meta-item"><i class="fas fa-users"></i><span>110 students</span></div></div>
+                    <div class="card-actions"><button class="btn btn-primary">Enroll Now</button></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image"><i class="fas fa-chart-line"></i><div class="card-badge">Advanced</div></div>
+                <div class="card-content">
+                    <h3 class="card-title">Economics</h3>
+                    <p class="card-description">Understand markets, money, trade, and the economy’s impact on society.</p>
+                    <div class="card-meta"><div class="card-meta-item"><i class="far fa-clock"></i><span>6 weeks</span></div><div class="card-meta-item"><i class="fas fa-users"></i><span>95 students</span></div></div>
+                    <div class="card-actions"><button class="btn btn-primary">Enroll Now</button></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image"><i class="fas fa-briefcase"></i><div class="card-badge">Advanced</div></div>
+                <div class="card-content">
+                    <h3 class="card-title">Commerce</h3>
+                    <p class="card-description">Gain knowledge of trade, business management, and financial literacy.</p>
+                    <div class="card-meta"><div class="card-meta-item"><i class="far fa-clock"></i><span>8 weeks</span></div><div class="card-meta-item"><i class="fas fa-users"></i><span>80 students</span></div></div>
+                    <div class="card-actions"><button class="btn btn-primary">Enroll Now</button></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image"><i class="fas fa-paint-brush"></i><div class="card-badge">Beginner</div></div>
+                <div class="card-content">
+                    <h3 class="card-title">Arts</h3>
+                    <p class="card-description">Express creativity through painting, drawing, and performing arts.</p>
+                    <div class="card-meta"><div class="card-meta-item"><i class="far fa-clock"></i><span>5 weeks</span></div><div class="card-meta-item"><i class="fas fa-users"></i><span>70 students</span></div></div>
+                    <div class="card-actions"><button class="btn btn-primary">Enroll Now</button></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image"><i class="fas fa-landmark"></i><div class="card-badge">Beginner</div></div>
+                <div class="card-content">
+                    <h3 class="card-title">History</h3>
+                    <p class="card-description">Travel back in time to explore ancient civilizations and key events.</p>
+                    <div class="card-meta"><div class="card-meta-item"><i class="far fa-clock"></i><span>6 weeks</span></div><div class="card-meta-item"><i class="fas fa-users"></i><span>85 students</span></div></div>
+                    <div class="card-actions"><button class="btn btn-primary">Enroll Now</button></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image"><i class="fas fa-tools"></i><div class="card-badge">Practical</div></div>
+                <div class="card-content">
+                    <h3 class="card-title">Vocational Skills</h3>
+                    <p class="card-description">Develop hands-on skills like carpentry, tailoring, and electrical basics.</p>
+                    <div class="card-meta"><div class="card-meta-item"><i class="far fa-clock"></i><span>12 weeks</span></div><div class="card-meta-item"><i class="fas fa-users"></i><span>140 students</span></div></div>
+                    <div class="card-actions"><button class="btn btn-primary">Enroll Now</button></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>Rural Digital Education Platform &copy; 2023</p>
+            <p>Bringing quality education to rural communities worldwide</p>
+        </div>
+    </footer>
+</body>
+</html>

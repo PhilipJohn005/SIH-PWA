@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rural Digital Learning Platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc; color: #1e293b;
+        }
+        header {
+            background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.09);
+            padding: 1rem 0;
+        }
+        .container { max-width: 1200px; margin: auto; padding: 0 1rem;}
+        .logo { font-weight:700; color:#3b82f6; display: flex; align-items: center;}
+        nav ul { display: flex; gap: 1.2rem; list-style: none;}
+        nav a { text-decoration: none; color: #64748b; font-weight: 500;}
+        nav a:hover { color:#3b82f6;}
+        .btn { border-radius: 6px; cursor: pointer; font-weight:500; border:1px solid transparent; padding:.5rem 1rem;}
+        .btn-primary { background:#3b82f6; color:#fff;}
+        .btn-outline { background: #fff; color:#3b82f6; border-color:#3b82f6;}
+        .btn:hover { opacity: 0.85;}
+        .language-selector {
+            position: relative; margin-left:1rem; background:#f1f5f9; border-radius:6px; cursor:pointer; display:inline-block; padding:.2rem .8rem;
+        }
+        .language-dropdown {
+            position: absolute; background:#fff; border-radius:6px; box-shadow:0 3px 18px #00000014; padding:.5rem 0; display:none; z-index:100; right:0;
+            min-width:140px;
+        }
+        .language-dropdown.show { display:block;}
+        .language-option { padding:.4rem 1rem; cursor:pointer;}
+        .language-option:hover { background:#e2e8f0;}
+        .language-option.active { background:#3b82f6; color:#fff;}
+        .courses-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1.2rem; margin:2rem 0;}
+        .card { background:#fff; border-radius:10px; box-shadow:0 2px 12px #0001; padding:1.2rem;}
+        .card-title { font-size:1.1rem; font-weight:700; margin-bottom:.5rem;}
+        .card-description { margin-bottom:1rem; color:#64748b;}
+        .card-meta { font-size:0.9rem; color:#64748b;}
+        .card-badge { display:inline-block; margin-bottom:.5rem; padding:.2rem .7rem; background:#f1f5f9; border-radius:1em; font-size:.8rem; color:#3b82f6;}
+        .card-files { font-size:0.9rem; margin-top:.5rem;}
+        .hero { background:linear-gradient(to right,#4f46e5,#7c3aed); color:#fff; padding:2.2rem 0; margin-bottom:2rem;}
+        .hero-content { max-width:600px;}
+        .section-title { text-align:center; font-size:2rem; font-weight:700; margin:2.2rem 0 1rem;}
+        .add-course-btn { margin:1.5rem 0; display:block;}
+        /* Add Course Modal */
+        .modal-bg { position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(60,65,80,.25);z-index:110;display:none;align-items:center;justify-content:center;}
+        .modal { background:#fff; border-radius:12px; padding:2rem 1.5rem; min-width:330px; max-width:90vw;}
+        .modal label { display:block; margin: .5rem 0 .2rem;}
+        .modal input, .modal textarea, .modal select { width:100%; border:1px solid #e2e8f0; padding:.4rem; margin-bottom:1rem; border-radius:5px;}
+        .close-modal { float:right; cursor:pointer; font-size:1.3rem;}
+        /* Responsive */
+        @media (max-width:700px){
+            .courses-grid { grid-template-columns:1fr;}
+            header .container { flex-direction: column;}
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+            <div class="logo"><i class="fas fa-graduation-cap"></i>&nbsp; RuralLearn</div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav_home">Home</a></li>
+                    <li><a href="#" class="nav_courses">Courses</a></li>
+                </ul>
+            </nav>
+            <div>
+                <div class="language-selector">
+                    <span id="current-language"><i class="fas fa-globe"></i> English</span>
+                    <div class="language-dropdown">
+                        <div class="language-option active" data-lang="en">English</div>
+                        <div class="language-option" data-lang="hi">हिंदी</div>
+                        <div class="language-option" data-lang="kn">ಕನ್ನಡ</div>
+                        <div class="language-option" data-lang="te">తెలుగు</div>
+                    </div>
+                </div>
+                <button class="btn btn-outline" id="translateBtn">Translate</button>
+            </div>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero_title">Digital Learning for Rural Students</h1>
+                <p class="hero_desc">Access quality education materials offline, learn at your own pace, and track your progress even with limited internet connectivity.</p>
+                <button class="btn btn-primary add-course-btn" id="showAddCourse">+ Add Course</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title available_courses">Available Courses</h2>
+        <div class="courses-grid" id="coursesGrid">
+            <!-- Courses will appear here -->
+        </div>
+    </div>
+
+    <!-- Add Course Modal -->
+    <div class="modal-bg" id="modalBg">
+        <div class="modal">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Add New Course</h2>
+            <form id="addCourseForm">
+                <label for="courseTitle">Title</label>
+                <input type="text" id="courseTitle" required>
+                <label for="courseDesc">Description</label>
+                <textarea id="courseDesc" required></textarea>
+                <label for="courseLevel">Level</label>
+                <select id="courseLevel" required>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+                <label for="courseWeeks">Weeks</label>
+                <input type="number" id="courseWeeks" min="1" max="52" value="4">
+                <label for="coursePDF">PDF/Notes (Upload)</label>
+                <input type="file" id="coursePDF" accept="application/pdf">
+                <label for="courseVideo">Video Link</label>
+                <input type="url" id="courseVideo" placeholder="https://...">
+                <button type="submit" class="btn btn-primary">Add Course</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Multi-language translations
+        const translations = {
+            en: {
+                'hero_title': "Digital Learning for Rural Students",
+                'hero_desc': "Access quality education materials offline, learn at your own pace, and track your progress even with limited internet connectivity.",
+                'available_courses': "Available Courses",
+                'nav_home': "Home",
+                'nav_courses': "Courses",
+                'add_course': "+ Add Course",
+                'modal_title': "Add New Course",
+                'course_level_beginner': "Beginner",
+                'course_level_intermediate': "Intermediate",
+                'course_level_advanced': "Advanced",
+                'pdf_notes': "PDF/Notes (Upload)",
+                'video_link': "Video Link",
+                // Add extra keys as needed
+            },
+            hi: {
+                'hero_title': "ग्रामीण छात्रों के लिए डिजिटल लर्निंग",
+                'hero_desc': "ऑफलाइन गुणवत्तापूर्ण शिक्षा सामग्री प्राप्त करें, अपनी गति से सीखें, सीमित इंटरनेट के साथ प्रगति देखें।",
+                'available_courses': "उपलब्ध पाठ्यक्रम",
+                'nav_home': "होम",
+                'nav_courses': "पाठ्यक्रम",
+                'add_course': "+ पाठ्यक्रम जोड़ें",
+                'modal_title': "नया पाठ्यक्रम जोड़ें",
+                'course_level_beginner': "शुरुआती",
+                'course_level_intermediate': "मध्यवर्ती",
+                'course_level_advanced': "उन्नत",
+                'pdf_notes': "PDF/नोट्स (अपलोड)",
+                'video_link': "वीडियो लिंक",
+            },
+            kn: {
+                'hero_title': "ಗ್ರಾಮೀಣ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಡಿಜಿಟಲ್ ಕಲಿಕೆ",
+                'hero_desc': "ಆಫ್‌ಲೈನ್ ಗುಣಮಟ್ಟದ ಶಿಕ್ಷಣ ವಸ್ತುಗಳನ್ನು ಪಡೆಯಿರಿ, ನಿಮ್ಮ ಸ್ವಂತ ಗತಿಯಲ್ಲಿಯೇ ಕಲಿಯಿರಿ, ಸೀಮಿತ ಇಂಟರ್ನೆಟ್ ಹೊಂದಿದ್ದರೂ ಪ್ರಗತಿಯನ್ನು ನೋಡಿ.",
+                'available_courses': "ಲಭ್ಯವಿರುವ ಕೋರ್ಸ್‌ಗಳು",
+                'nav_home': "ಮುಖಪುಟ",
+                'nav_courses': "ಪಠ್ಯಗಳು",
+                'add_course': "+ ಕೋರ್ಸ್ ಸೇರಿಸಿ",
+                'modal_title': "ಹೊಸ ಕೋರ್ಸ್ ಸೇರಿಸಿ",
+                'course_level_beginner': "ಪ್ರಾರಂಭಿಕ",
+                'course_level_intermediate': "ಮಧ್ಯಂತರ",
+                'course_level_advanced': "ಮುನ್ನಡೆದು",
+                'pdf_notes': "PDF/ಗಮನಿಕೆಗಳು (ಅಪ್‌ಲೋಡ್)",
+                'video_link': "ವಿಡಿಯೋ ಲಿಂಕ್",
+            },
+            te: {
+                'hero_title': "గ్రామీణ విద్యార్థుల కోసం డిజిటల్ లెర్నింగ్",
+                'hero_desc': "ఆఫ్‌లైన్‌లో నాణ్యమైన విద్యా సామగ్రిని పొందండి, మీ స్వంత వేగంలో నేర్చుకోండి, పరిమిత ఇంటర్నెట్‌తో కూడా పురోగతిని చూడండి.",
+                'available_courses': "అందుబాటులో ఉన్న కోర్సులు",
+                'nav_home': "హోమ్",
+                'nav_courses': "కోర్సులు",
+                'add_course': "+ కోర్సు జోడించండి",
+                'modal_title': "కొత్త కోర్సు జోడించండి",
+                'course_level_beginner': "ప్రారంభ",
+                'course_level_intermediate': "ఇంటర్మీడియట్",
+                'course_level_advanced': "అధునాతన",
+                'pdf_notes': "PDF/నోట్లు (అప్లోడ్)",
+                'video_link': "వీడియో లింక్",
+            }
+        };
+        let currentLang = 'en';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.body.setAttribute('data-language', lang);
+            // Hero + Section
+            document.querySelector('.hero_title').textContent = translations[lang]['hero_title'];
+            document.querySelector('.hero_desc').textContent = translations[lang]['hero_desc'];
+            document.querySelector('.section-title.available_courses').textContent = translations[lang]['available_courses'];
+            document.querySelector('.nav_home').textContent = translations[lang]['nav_home'];
+            document.querySelector('.nav_courses').textContent = translations[lang]['nav_courses'];
+            document.getElementById('showAddCourse').textContent = translations[lang]['add_course'];
+            // Modal
+            document.querySelector('.modal h2').textContent = translations[lang]['modal_title'];
+            document.querySelector('label[for="courseLevel"]').textContent = "Level";
+            document.getElementById('courseLevel').options[0].text = translations[lang]['course_level_beginner'];
+            document.getElementById('courseLevel').options[1].text = translations[lang]['course_level_intermediate'];
+            document.getElementById('courseLevel').options[2].text = translations[lang]['course_level_advanced'];
+            document.querySelector('label[for="coursePDF"]').textContent = translations[lang]['pdf_notes'];
+            document.querySelector('label[for="courseVideo"]').textContent = translations[lang]['video_link'];
+        }
+        // Handle language dropdown
+        document.querySelector('.language-selector').addEventListener('click', function(e){
+            document.querySelector('.language-dropdown').classList.toggle('show');
+            e.stopPropagation();
+        });
+        document.querySelectorAll('.language-option').forEach(function(opt){
+            opt.addEventListener('click', function(e){
+                document.querySelectorAll('.language-option').forEach(o=>o.classList.remove('active'));
+                this.classList.add('active');
+                let lang = this.getAttribute('data-lang');
+                document.getElementById('current-language').textContent = this.textContent;
+                setLanguage(lang);
+                document.querySelector('.language-dropdown').classList.remove('show');
+            });
+        });
+        document.body.addEventListener('click', function(){ document.querySelector('.language-dropdown').classList.remove('show'); });
+
+        // Translate button
+        document.getElementById('translateBtn').addEventListener('click', function(){
+            setLanguage(currentLang);
+        });
+
+        // Modal open/close
+        document.getElementById('showAddCourse').onclick = function(){ document.getElementById('modalBg').style.display='flex'; };
+        document.getElementById('closeModal').onclick = function(){ document.getElementById('modalBg').style.display='none'; };
+
+        // Courses array (demo)
+        let courses = [
+            { title: "Basic Mathematics for Daily Life", desc: "Learn essential math skills for farming, budgeting, and business calculations.", level: "Beginner", weeks: 4 },
+            { title: "Local Language Literacy", desc: "Reading and writing skills in your native language with digital tools.", level: "Beginner", weeks: 6 },
+            { title: "Sustainable Farming Techniques", desc: "Modern agricultural practices using technology and traditional knowledge.", level: "Intermediate", weeks: 8 }
+        ];
+
+        function renderCourses(){
+            let grid = document.getElementById('coursesGrid');
+            grid.innerHTML = '';
+            for(let c of courses){
+                let card = document.createElement('div');
+                card.className = "card";
+                card.innerHTML = `
+                    <div class="card-badge">${c.level}</div>
+                    <div class="card-title">${c.title}</div>
+                    <div class="card-description">${c.desc}</div>
+                    <div class="card-meta">Weeks: ${c.weeks}</div>
+                    ${(c.pdfName ? <div class="card-files">PDF: ${c.pdfName}</div> : '')}
+                    ${(c.videoLink ? <div class="card-files"><a href="${c.videoLink}" target="_blank">Video</a></div> : '')}
+                `;
+                grid.appendChild(card);
+            }
+        }
+        renderCourses();
+
+        // Add course handler
+        document.getElementById('addCourseForm').onsubmit = function(e){
+            e.preventDefault();
+            let title = document.getElementById('courseTitle').value;
+            let desc = document.getElementById('courseDesc').value;
+            let level = document.getElementById('courseLevel').value;
+            let weeks = document.getElementById('courseWeeks').value;
+            let pdfFile = document.getElementById('coursePDF').files[0];
+            let pdfName = pdfFile ? pdfFile.name : "";
+            let videoLink = document.getElementById('courseVideo').value;
+            courses.push({ title, desc, level, weeks, pdfName, videoLink });
+            renderCourses();
+            document.getElementById('modalBg').style.display = 'none';
+            e.target.reset();
+        };
+
+        // Initialize default language
+        setLanguage('en');
+    </script>
+</body>
+</html>

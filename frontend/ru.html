@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rural Digital Education Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Roboto+Slab:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a8f3c;
+            --primary-dark: #3a7230;
+            --secondary: #f5a623;
+            --light: #f8f9fa;
+            --dark: #2d3a3a;
+            --gray: #6c757d;
+            --light-green: #e8f5e9;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f5f7f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        .logo h1 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        nav a:hover {
+            color: var(--secondary);
+        }
+        
+        .hero {
+            background: url('https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+            padding: 2rem;
+        }
+        
+        .hero-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Roboto Slab', serif;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-dark);
+            font-family: 'Roboto Slab', serif;
+        }
+        
+        .courses-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .filter-controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-image {
+            height: 160px;
+            background: linear-gradient(to right, #56ab2f, #a8e063);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .card-image i {
+            font-size: 4rem;
+            color: white;
+            opacity: 0.8;
+        }
+        
+        .card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-dark);
+            font-family: 'Roboto Slab', serif;
+        }
+        
+        .card-description {
+            color: var(--gray);
+            margin-bottom: 1.2rem;
+            height: 70px;
+            overflow: hidden;
+        }
+        
+        .card-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        
+        .card-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .progress-container {
+            margin-bottom: 1.2rem;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .file-upload-btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 1px dashed var(--gray);
+            text-align: center;
+            width: 100%;
+        }
+        
+        .file-helper {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 0.4rem;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            
+            .courses-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .card-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Rural Digital Education</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Courses</a></li>
+                    <li><a href="#">Resources</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="hero">
+        <div class="hero-content">
+            <h2>Empowering Rural Communities Through Digital Education</h2>
+            <p>Access quality educational resources and courses tailored for rural learners</p>
+            <button class="btn btn-primary" id="explore-courses">Explore Courses</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <h2 class="section-title">Available Courses</h2>
+        
+        <div class="courses-header">
+            <div class="filter-controls">
+                <select class="form-control" style="width: auto;">
+                    <option>Filter by Level</option>
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+                <select class="form-control" style="width: auto;">
+                    <option>Filter by Language</option>
+                    <option>English</option>
+                    <option>Spanish</option>
+                    <option>Hindi</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" id="add-course-btn">Add New Course</button>
+        </div>
+        
+        <div class="courses-grid" id="courses-grid">
+            <!-- Sample course cards -->
+            <div class="card">
+                <div class="card-image">
+                    <i class="fas fa-seedling"></i>
+                    <div class="card-badge">Beginner</div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Sustainable Farming Techniques</h3>
+                    <p class="card-description">Learn modern sustainable farming practices that increase yield while protecting the environment.</p>
+                    <div class="card-meta">
+                        <div class="card-meta-item"><i class="far fa-clock"></i><span>4 weeks</span></div>
+                        <div class="card-meta-item"><i class="fas fa-users"></i><span>128 students</span></div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-header"><span>Progress</span><span>75%</span></div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 75%"></div></div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-primary" style="flex:1">Enroll Now</button>
+                        <a href="#" class="btn btn-outline" style="display:inline-flex; align-items:center; gap:.5rem;">
+                            <i class="fas fa-book"></i> View Notes
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-image">
+                    <i class="fas fa-laptop-code"></i>
+                    <div class="card-badge">Intermediate</div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Digital Literacy for All Ages</h3>
+                    <p class="card-description">Master essential computer skills, internet usage, and online safety practices.</p>
+                    <div class="card-meta">
+                        <div class="card-meta-item"><i class="far fa-clock"></i><span>6 weeks</span></div>
+                        <div class="card-meta-item"><i class="fas fa-users"></i><span>89 students</span></div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-header"><span>Progress</span><span>30%</span></div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 30%"></div></div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-primary" style="flex:1">Enroll Now</button>
+                        <button class="btn btn-outline" style="display:inline-flex; align-items:center; gap:.5rem;">
+                            <i class="fas fa-video"></i> Watch Video
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Course Modal -->
+    <div class="modal" id="add-course-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Course</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="add-course-form">
+                <div class="form-group">
+                    <label for="course-title">Course Title</label>
+                    <input type="text" id="course-title" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="course-desc">Description</label>
+                    <textarea id="course-desc" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="course-level">Difficulty Level</label>
+                    <select id="course-level" class="form-control" required>
+                        <option value="">Select Level</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="course-lang">Language</label>
+                    <select id="course-lang" class="form-control" required>
+                        <option value="">Select Language</option>
+                        <option value="English">English</option>
+                        <option value="Spanish">Spanish</option>
+                        <option value="Hindi">Hindi</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="course-duration">Duration (weeks)</label>
+                    <input type="number" id="course-duration" class="form-control" min="1" max="52" required>
+                </div>
+                <div class="form-group">
+                    <label>Course Materials</label>
+                    <div>
+                        <input type="file" id="pdf-input" accept=".pdf" class="file-input">
+                        <label for="pdf-input" class="file-upload-btn">
+                            <i class="fas fa-file-pdf"></i> Upload PDF Notes
+                        </label>
+                        <div class="file-helper" id="pdf-helper">No file selected</div>
+                    </div>
+                    <div style="margin-top: 0.5rem;">
+                        <input type="file" id="video-input" accept="video/*" class="file-input">
+                        <label for="video-input" class="file-upload-btn">
+                            <i class="fas fa-video"></i> Upload Video Lesson
+                        </label>
+                        <div class="file-helper" id="video-helper">No file selected</div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Add Course</button>
+            </form>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <p>Rural Digital Education Platform &copy; 2023</p>
+            <p>Bringing quality education to rural communities worldwide</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Modal functionality
+            const addCourseBtn = document.getElementById('add-course-btn');
+            const addCourseModal = document.getElementById('add-course-modal');
+            const closeBtn = document.querySelector('.close-btn');
+            const addCourseForm = document.getElementById('add-course-form');
+            const pdfInput = document.getElementById('pdf-input');
+            const videoInput = document.getElementById('video-input');
+            const pdfHelper = document.getElementById('pdf-helper');
+            const videoHelper = document.getElementById('video-helper');
+            const coursesGrid = document.getElementById('courses-grid');
+            
+            // Sample translations object
+            const translations = {
+                en: {
+                    enroll_now: "Enroll Now",
+                    view_notes: "View Notes",
+                    watch_video: "Watch Video",
+                    progress: "Progress",
+                    students: "students",
+                    course_weeks: "weeks",
+                    no_file_selected: "No file selected",
+                    add_course_success: "Course added successfully!"
+                }
+            };
+            const currentLanguage = 'en';
+            
+            // Show modal
+            addCourseBtn.addEventListener('click', function() {
+                addCourseModal.style.display = 'flex';
+            });
+            
+            // Close modal
+            closeBtn.addEventListener('click', closeAddCourseModal);
+            
+            // Close modal if clicked outside
+            window.addEventListener('click', function(event) {
+                if (event.target === addCourseModal) {
+                    closeAddCourseModal();
+                }
+            });
+            
+            function closeAddCourseModal() {
+                addCourseModal.style.display = 'none';
+            }
+            
+            // Update file input helpers
+            pdfInput.addEventListener('change', function() {
+                if (pdfInput.files.length) {
+                    pdfHelper.textContent = pdfInput.files[0].name;
+                } else {
+                    pdfHelper.textContent = translations[currentLanguage].no_file_selected;
+                }
+            });
+            
+            videoInput.addEventListener('change', function() {
+                if (videoInput.files.length) {
+                    videoHelper.textContent = videoInput.files[0].name;
+                } else {
+                    videoHelper.textContent = translations[currentLanguage].no_file_selected;
+                }
+            });
+            
+            // Handle form submission
+            addCourseForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const title = document.getElementById('course-title').value;
+                const desc = document.getElementById('course-desc').value;
+                const level = document.getElementById('course-level').value;
+                const lang = document.getElementById('course-lang').value;
+                const duration = document.getElementById('course-duration').value;
+                
+                // Handle file uploads
+                let pdfURL = null;
+                let pdfName = null;
+                let videoURL = null;
+                let videoName = null;
+                
+                if (pdfInput.files.length) {
+                    const pdfFile = pdfInput.files[0];
+                    pdfURL = URL.createObjectURL(pdfFile);
+                    pdfName = pdfFile.name;
+                }
+                
+                if (videoInput.files.length) {
+                    const videoFile = videoInput.files[0];
+                    videoURL = URL.createObjectURL(videoFile);
+                    videoName = videoFile.name;
+                }
+                
+                // Create card element
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                <div class="card-image">
+                    <i class="fas fa-book"></i>
+                    <div class="card-badge">${level}</div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title"></h3>
+                    <p class="card-description"></p>
+                    <div class="card-meta">
+                        <div class="card-meta-item"><i class="far fa-clock"></i><span>${duration} ${translations[currentLanguage].course_weeks || 'weeks'}</span></div>
+                        <div class="card-meta-item"><i class="fas fa-users"></i><span>0 <span>${translations[currentLanguage].students || 'students'}</span></span></div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-header"><span>${translations[currentLanguage].progress || 'Progress'}</span><span>0%</span></div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                    </div>
+                    <div class="card-actions" style="display:flex; gap:.5rem; margin-top:.5rem;">
+                        <button class="btn btn-primary" style="flex:1">${translations[currentLanguage].enroll_now || 'Enroll Now'}</button>
+                    </div>
+                </div>
+                `;
+                
+                // Set dynamic text (title & description are user inputs)
+                card.querySelector('.card-title').textContent = title;
+                card.querySelector('.card-description').textContent = desc;
+                
+                // Append optional buttons for PDF / Video
+                const actions = card.querySelector('.card-actions');
+                if (pdfURL) {
+                    const a = document.createElement('a');
+                    a.href = pdfURL;
+                    a.target = '_blank';
+                    a.rel = 'noopener';
+                    a.className = 'btn btn-outline';
+                    a.style.display = 'inline-flex';
+                    a.style.alignItems = 'center';
+                    a.style.gap = '.5rem';
+                    a.setAttribute('data-translate', 'view_notes');
+                    a.innerHTML = <i class="fas fa-book"></i> ${translations[currentLanguage].view_notes || 'View Notes'};
+                    actions.prepend(a);
+                }
+                if (videoURL) {
+                    const vbtn = document.createElement('button');
+                    vbtn.className = 'btn btn-outline';
+                    vbtn.type = 'button';
+                    vbtn.setAttribute('data-translate', 'watch_video');
+                    vbtn.style.display = 'inline-flex';
+                    vbtn.style.alignItems = 'center';
+                    vbtn.style.gap = '.5rem';
+                    vbtn.innerHTML = <i class="fas fa-video"></i> ${translations[currentLanguage].watch_video || 'Watch Video'};
+                    vbtn.addEventListener('click', () => {
+                        alert('Video would play here: ' + videoURL);
+                    });
+                    actions.prepend(vbtn);
+                }
+                
+                // Add data attribute for course language (for filtering or display later)
+                card.setAttribute('data-course-lang', lang);
+                
+                coursesGrid.prepend(card);
+                
+                // Close modal and reset
+                closeAddCourseModal();
+                addCourseForm.reset();
+                pdfHelper.textContent = translations[currentLanguage].no_file_selected;
+                videoHelper.textContent = translations[currentLanguage].no_file_selected;
+                
+                // Show a quick success message
+                alert(translations[currentLanguage].add_course_success || 'Course added successfully!');
+            });
+            
+            // Animate progress bars on scroll
+            const progressFillElements = document.querySelectorAll('.progress-fill');
+            
+            function animateProgressBars() {
+                progressFillElements.forEach(progress => {
+                    const width = progress.style.width;
+                    progress.style.width = '0%';
+                    setTimeout(() => {
+                        progress.style.width = width;
+                    }, 300);
+                });
+            }
+            
+            // Initial animation
+            setTimeout(animateProgressBars, 500);
+        });
+    </script>
+</body>
+</html>
